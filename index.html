@@ -6,7 +6,7 @@
 <title>SRG Business | Renovatie & Onderhoud</title>
 <link rel="stylesheet" href="style.css">
 </head>
-
+    
 <body>
 
 <header>
@@ -194,6 +194,28 @@ Contact
    target="_blank">
    WhatsApp
 </a>
+
+<script>
+
+const slides = document.querySelectorAll('.slide');
+let currentSlide = 0;
+
+function nextSlide() {
+
+    slides[currentSlide].classList.remove('active');
+
+    currentSlide++;
+
+    if (currentSlide >= slides.length) {
+        currentSlide = 0;
+    }
+
+    slides[currentSlide].classList.add('active');
+}
+
+setInterval(nextSlide, 5000);
+
+</script>
 
 </body>
 </html>
