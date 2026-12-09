@@ -221,4 +221,11 @@ footer {
     .hero-content p {
         font-size: 1rem;
     }
+        header {
+        position: relative;
+    }
+
+    .logo {
+        height: 50px;
+    }
 }
