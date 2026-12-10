@@ -32,6 +32,13 @@ nav {
     align-items: center;
 }
 
+.hamburger {
+    display: none;
+    font-size: 30px;
+    color: white;
+    cursor: pointer;
+}
+
 .logo {
     height: 80px;
     width: auto;
