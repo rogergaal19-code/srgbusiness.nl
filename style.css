@@ -134,18 +134,21 @@ nav a:hover {
     text-shadow: 0 2px 10px rgba(0,0,0,0.8);
 }
 
-.hero-button {
+.btn {
     display: inline-block;
-    background: var(--geel);
-    color: black;
     padding: 15px 30px;
-    border-radius: 8px;
+    border: 2px solid #f5c400;
+    color: #f5c400;
     text-decoration: none;
+    border-radius: 8px;
     font-weight: bold;
+    background: transparent;
+    transition: 0.3s;
 }
 
-.hero-button:hover {
-    opacity: 0.9;
+.btn:hover {
+    background: #f5c400;
+    color: #222;
 }
 
 /* Algemene secties */
