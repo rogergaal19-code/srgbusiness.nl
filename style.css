@@ -271,3 +271,77 @@ footer {
         height: 50px;
     }
 }
+
+/* SRG Business offerteformulier */
+
+.offerte-formulier {
+    max-width: 650px;
+    margin: 50px auto;
+    padding: 35px;
+    box-sizing: border-box;
+    background: #252525;
+    border: 2px solid #f5c400;
+    border-radius: 12px;
+    color: white;
+}
+
+.offerte-formulier h2 {
+    color: #f5c400;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.offerte-formulier p {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.offerte-formulier form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.offerte-formulier label {
+    font-weight: bold;
+    color: white;
+}
+
+.offerte-formulier input,
+.offerte-formulier select,
+.offerte-formulier textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 16px;
+    background: white;
+    color: #222;
+}
+
+.offerte-formulier input:focus,
+.offerte-formulier select:focus,
+.offerte-formulier textarea:focus {
+    outline: 2px solid #f5c400;
+}
+
+.offerte-formulier button {
+    margin-top: 15px;
+    cursor: pointer;
+    background: #f5c400;
+    color: #222;
+    border: 2px solid #f5c400;
+}
+
+.offerte-formulier button:hover {
+    background: transparent;
+    color: #f5c400;
+}
+
+@media (max-width: 768px) {
+    .offerte-formulier {
+        margin: 25px 15px;
+        padding: 22px;
+    }
+}
