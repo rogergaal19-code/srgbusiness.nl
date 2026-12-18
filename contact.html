@@ -31,6 +31,46 @@
         </a>
     </p>
 
+<div class="offerte-formulier">
+    <h2>Vraag vrijblijvend een offerte aan</h2>
+    <p>
+        Heeft u een klus of renovatieproject?
+        Beschrijf hieronder uw wensen en wij nemen
+        zo spoedig mogelijk contact met u op.
+    </p>
+
+    <form action="https://formspree.io/f/mvkrbwba" method="POST">
+
+        <label for="naam">Naam *</label>
+        <input type="text" id="naam" name="naam" required>
+
+        <label for="email">E-mailadres *</label>
+        <input type="email" id="email" name="email" required>
+
+        <label for="telefoon">Telefoonnummer *</label>
+        <input type="tel" id="telefoon" name="telefoon" required>
+
+        <label for="werkzaamheden">Soort werkzaamheden *</label>
+        <select id="werkzaamheden" name="werkzaamheden" required>
+            <option value="">Maak een keuze</option>
+            <option value="Tegelwerk">Tegelwerk</option>
+            <option value="Vloeren">Vloeren</option>
+            <option value="Timmerwerk">Timmerwerk</option>
+            <option value="Schilderwerk">Schilderwerk</option>
+            <option value="Renovatie">Renovatie</option>
+            <option value="Onderhoud">Onderhoud</option>
+            <option value="Overig">Overige werkzaamheden</option>
+        </select>
+
+        <label for="bericht">Omschrijving van de werkzaamheden *</label>
+        <textarea id="bericht" name="bericht" rows="6" required></textarea>
+
+        <button type="submit" class="btn">
+            Offerte aanvragen
+        </button>
+
+    </form>
+</div>
 </section>
 
 </body>
