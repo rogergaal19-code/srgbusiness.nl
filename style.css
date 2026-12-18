@@ -151,11 +151,6 @@ nav a:hover {
     color: #222;
 }
 
-.btn {
-    display: inline-block !important;
-    border: 3px solid red !important;
-    color: red !important;
-}
 /* Algemene secties */
 
 .section {
