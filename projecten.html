@@ -233,10 +233,24 @@
         &times;
     </button>
 
+    <button
+        type="button"
+        class="lightbox-vorige"
+        aria-label="Vorige foto">
+        &#10094;
+    </button>
+
     <img
         id="lightbox-afbeelding"
         src=""
         alt="Vergrote projectfoto">
+
+    <button
+        type="button"
+        class="lightbox-volgende"
+        aria-label="Volgende foto">
+        &#10095;
+    </button>
 
 </div>
 
@@ -246,15 +260,26 @@ document.addEventListener("DOMContentLoaded", function () {
     const lightbox = document.getElementById("foto-lightbox");
     const afbeelding = document.getElementById("lightbox-afbeelding");
     const sluiten = document.querySelector(".lightbox-sluiten");
+    const vorige = document.querySelector(".lightbox-vorige");
+    const volgende = document.querySelector(".lightbox-volgende");
 
-    const fotos = document.querySelectorAll(".galerij-grid a");
+    const fotos = Array.from(
+        document.querySelectorAll(".galerij-grid a")
+    );
 
-    fotos.forEach(function (foto) {
+    let huidigeFoto = 0;
+
+    function toonFoto(index) {
+        huidigeFoto = (index + fotos.length) % fotos.length;
+        afbeelding.src = fotos[huidigeFoto].href;
+    }
+
+    fotos.forEach(function (foto, index) {
 
         foto.addEventListener("click", function (event) {
             event.preventDefault();
 
-            afbeelding.src = this.href;
+            toonFoto(index);
 
             lightbox.classList.add("actief");
             lightbox.setAttribute("aria-hidden", "false");
@@ -267,11 +292,18 @@ document.addEventListener("DOMContentLoaded", function () {
     function sluitLightbox() {
         lightbox.classList.remove("actief");
         lightbox.setAttribute("aria-hidden", "true");
-
         document.body.style.overflow = "";
     }
 
     sluiten.addEventListener("click", sluitLightbox);
+
+    vorige.addEventListener("click", function () {
+        toonFoto(huidigeFoto - 1);
+    });
+
+    volgende.addEventListener("click", function () {
+        toonFoto(huidigeFoto + 1);
+    });
 
     lightbox.addEventListener("click", function (event) {
         if (event.target === lightbox) {
@@ -280,9 +312,23 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     document.addEventListener("keydown", function (event) {
+
+        if (!lightbox.classList.contains("actief")) {
+            return;
+        }
+
         if (event.key === "Escape") {
             sluitLightbox();
         }
+
+        if (event.key === "ArrowLeft") {
+            toonFoto(huidigeFoto - 1);
+        }
+
+        if (event.key === "ArrowRight") {
+            toonFoto(huidigeFoto + 1);
+        }
+
     });
 
 });
