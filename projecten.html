@@ -87,7 +87,7 @@
         <button
             type="button"
             class="projecten-knop"
-            onclick="document.getElementById('plafond-galerij').scrollIntoView({behavior:'smooth'})">
+            onclick="openGalerij('plafond-galerij')"
             Bekijk projectfoto's
         </button>
 
@@ -128,7 +128,7 @@
         <button
             type="button"
             class="projecten-knop"
-            onclick="document.getElementById('wehl-galerij').scrollIntoView({behavior:'smooth'})">
+            onclick="openGalerij('wehl-galerij')"
             Bekijk projectfoto's
         </button>
 
@@ -219,6 +219,12 @@
 
     </div>
 
+<button type="button"
+        class="galerij-sluiten"
+        onclick="sluitGalerij('plafond-galerij')">
+    Sluit galerij ✕
+</button>
+
 </div>
 <!-- FOTOGALERIJ DAKISOLATIE WEHL -->
 <div id="wehl-galerij" class="project-galerij">
@@ -267,6 +273,12 @@
         </a>
 
     </div>
+
+<button type="button"
+        class="galerij-sluiten"
+        onclick="sluitGalerij('wehl-galerij')">
+    Sluit galerij ✕
+</button>
 
 </div>
 
@@ -415,6 +427,50 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 });
+</script>
+
+<script>
+function openGalerij(galerijId) {
+
+    // Eerst alle galerijen sluiten
+    document.querySelectorAll(".project-galerij").forEach(function(galerij) {
+        galerij.classList.remove("galerij-open");
+    });
+
+    // Gekozen galerij openen
+    const gekozenGalerij = document.getElementById(galerijId);
+
+    if (gekozenGalerij) {
+        gekozenGalerij.classList.add("galerij-open");
+
+        // Naar de geopende galerij scrollen
+        requestAnimationFrame(function() {
+            gekozenGalerij.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+        });
+    }
+}
+
+function sluitGalerij(galerijId) {
+
+    const galerij = document.getElementById(galerijId);
+
+    if (galerij) {
+        galerij.classList.remove("galerij-open");
+
+        // Terug naar projectenoverzicht
+        const overzicht = document.querySelector(".projecten-grid");
+
+        if (overzicht) {
+            overzicht.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+        }
+    }
+}
 </script>
 
 </body>
