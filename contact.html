@@ -6,7 +6,8 @@
     <title>Contact | SRG Business</title>
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
+
+<body class="contactpagina">
 
 <header>
     <nav>
@@ -17,61 +18,156 @@
     </nav>
 </header>
 
-<section class="section">
-    <h1>Contact</h1>
+<main>
 
-    <p>Wilt u een offerte aanvragen of meer informatie ontvangen?</p>
+    <section class="contact-hero">
+        <div class="contact-container">
+            <span class="contact-label">SRG BUSINESS</span>
 
-    <p><strong>SRG Business</strong></p>
-    <p>Zutphen en omgeving</p>
+            <h1>Neem contact met ons op</h1>
 
-    <p>
-        <a href="https://wa.me/31618785398">
-            Neem contact op via WhatsApp
-        </a>
-    </p>
+            <p>
+                Heeft u plannen voor een renovatie, onderhoud
+                of een andere klus? Wij denken graag met u mee.
+                Vertel ons wat uw wensen zijn en ontvang
+                vrijblijvend een passende offerte.
+            </p>
+        </div>
+    </section>
 
-<div class="offerte-formulier">
-    <h2>Vraag vrijblijvend een offerte aan</h2>
-    <p>
-        Heeft u een klus of renovatieproject?
-        Beschrijf hieronder uw wensen en wij nemen
-        zo spoedig mogelijk contact met u op.
-    </p>
+    <section class="contact-inhoud">
 
-    <form action="https://formspree.io/f/mvkrbwba" method="POST">
+        <div class="contact-grid">
 
-        <label for="naam">Naam *</label>
-        <input type="text" id="naam" name="naam" required>
+            <!-- OFFERTEFORMULIER -->
+            <div class="contact-kaart formulier-kaart">
 
-        <label for="email">E-mailadres *</label>
-        <input type="email" id="email" name="email" required>
+                <h2>Vraag vrijblijvend een offerte aan</h2>
 
-        <label for="telefoon">Telefoonnummer *</label>
-        <input type="tel" id="telefoon" name="telefoon" required>
+                <p>
+                    Beschrijf hieronder uw werkzaamheden.
+                    Wij nemen zo spoedig mogelijk contact
+                    met u op om de mogelijkheden te bespreken.
+                </p>
 
-        <label for="werkzaamheden">Soort werkzaamheden *</label>
-        <select id="werkzaamheden" name="werkzaamheden" required>
-            <option value="">Maak een keuze</option>
-            <option value="Tegelwerk">Tegelwerk</option>
-            <option value="Vloeren">Vloeren</option>
-            <option value="Timmerwerk">Timmerwerk</option>
-            <option value="Schilderwerk">Schilderwerk</option>
-            <option value="Renovatie">Renovatie</option>
-            <option value="Onderhoud">Onderhoud</option>
-            <option value="Overig">Overige werkzaamheden</option>
-        </select>
+                <form action="https://formspree.io/f/mvkrbwba"
+                      method="POST">
 
-        <label for="bericht">Omschrijving van de werkzaamheden *</label>
-        <textarea id="bericht" name="bericht" rows="6" required></textarea>
+                    <label for="naam">Naam *</label>
+                    <input type="text"
+                           id="naam"
+                           name="naam"
+                           required>
 
-        <button type="submit" class="btn">
-            Offerte aanvragen
-        </button>
+                    <label for="email">E-mailadres *</label>
+                    <input type="email"
+                           id="email"
+                           name="email"
+                           required>
 
-    </form>
-</div>
-</section>
+                    <label for="telefoon">Telefoonnummer *</label>
+                    <input type="tel"
+                           id="telefoon"
+                           name="telefoon"
+                           required>
+
+                    <label for="werkzaamheden">
+                        Soort werkzaamheden *
+                    </label>
+
+                    <select id="werkzaamheden"
+                            name="werkzaamheden"
+                            required>
+
+                        <option value="">Maak een keuze</option>
+                        <option value="Tegelwerk">Tegelwerk</option>
+                        <option value="Vloeren">Vloeren</option>
+                        <option value="Timmerwerk">Timmerwerk</option>
+                        <option value="Schilderwerk">Schilderwerk</option>
+                        <option value="Renovatie">Renovatie</option>
+                        <option value="Onderhoud">Onderhoud</option>
+                        <option value="Overig">Overige werkzaamheden</option>
+
+                    </select>
+
+                    <label for="bericht">
+                        Omschrijving van de werkzaamheden *
+                    </label>
+
+                    <textarea id="bericht"
+                              name="bericht"
+                              rows="6"
+                              required></textarea>
+
+                    <button type="submit" class="contact-verzenden">
+                        Verstuur uw aanvraag
+                    </button>
+
+                </form>
+            </div>
+
+            <!-- CONTACTGEGEVENS -->
+            <aside class="contact-kaart gegevens-kaart">
+
+                <h2>Direct contact</h2>
+
+                <p>
+                    Liever persoonlijk contact?
+                    Neem gerust telefonisch, via e-mail
+                    of WhatsApp contact met ons op.
+                </p>
+
+                <div class="contact-detail">
+                    <strong>Telefoon</strong>
+                    <a href="tel:+31618785398">
+                        06 1878 5398
+                    </a>
+                </div>
+
+                <div class="contact-detail">
+                    <strong>E-mailadres</strong>
+                    <a href="mailto:info@srgbusiness.nl">
+                        info@srgbusiness.nl
+                    </a>
+                </div>
+
+                <div class="contact-detail">
+                    <strong>Werkgebied</strong>
+                    <span>Zutphen en omgeving</span>
+                </div>
+
+                <div class="contact-acties">
+
+                    <a class="contact-whatsapp"
+                       href="https://wa.me/31618785398"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        WhatsApp ons
+                    </a>
+
+                    <a class="contact-bellen"
+                       href="tel:+31618785398">
+                        Bel direct
+                    </a>
+
+                </div>
+
+                <div class="contact-extra">
+                    <strong>Persoonlijk en vakkundig</strong>
+                    <p>
+                        Bij SRG Business staan duidelijke
+                        afspraken, vakmanschap en een
+                        verzorgde afwerking centraal.
+                    </p>
+                </div>
+
+            </aside>
+
+        </div>
+
+    </section>
+
+</main>
 
 </body>
 </html>
