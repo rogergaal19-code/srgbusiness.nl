@@ -1139,3 +1139,196 @@ footer {
         font-size: 20px;
     }
 }
+
+/* ===================================
+   SRG BUSINESS - OVER ONS
+=================================== */
+
+.overons-pagina {
+    background: #f4f5f6;
+}
+
+/* BANNER */
+
+.overons-hero {
+    background: #292d32;
+    color: white;
+    text-align: center;
+    padding: 75px 20px;
+}
+
+.overons-container {
+    max-width: 1150px;
+    margin: 0 auto;
+}
+
+.overons-label {
+    color: #f5c400;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.overons-hero h1 {
+    color: white;
+    font-size: clamp(30px, 5vw, 46px);
+    margin: 18px 0;
+}
+
+.overons-hero p {
+    color: #e4e4e4;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+/* ONS VERHAAL */
+
+.overons-inhoud {
+    padding: 80px 20px;
+}
+
+.overons-verhaal {
+    max-width: 900px;
+    margin: 0 auto;
+    background: white;
+    padding: 50px;
+    border-radius: 14px;
+    border-top: 5px solid #f5c400;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.07);
+}
+
+.overons-subtitel {
+    color: #b18d00;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.overons-verhaal h2 {
+    color: #292d32;
+    font-size: 32px;
+    margin: 15px 0 25px;
+}
+
+.overons-verhaal p {
+    color: #555;
+    font-size: 16px;
+    line-height: 1.9;
+    margin-bottom: 20px;
+}
+
+/* WAARDEN */
+
+.overons-waarden {
+    padding: 75px 20px 90px;
+    background: #eceeef;
+}
+
+.overons-waarden h2 {
+    text-align: center;
+    color: #292d32;
+    font-size: 32px;
+    margin-bottom: 45px;
+}
+
+.overons-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.overons-kaart {
+    background: white;
+    padding: 35px 25px;
+    text-align: center;
+    border-radius: 14px;
+    border-bottom: 4px solid #f5c400;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.06);
+}
+
+.overons-icoon {
+    font-size: 35px;
+    margin-bottom: 20px;
+}
+
+.overons-kaart h3 {
+    color: #292d32;
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.overons-kaart p {
+    color: #666;
+    line-height: 1.7;
+}
+
+/* CONTACT */
+
+.overons-cta {
+    background: #292d32;
+    padding: 75px 20px;
+    text-align: center;
+}
+
+.overons-cta h2 {
+    color: white;
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.overons-cta p {
+    color: #ddd;
+    margin-bottom: 30px;
+    line-height: 1.7;
+}
+
+.overons-knop {
+    display: inline-block;
+    padding: 16px 30px;
+    background: #f5c400;
+    color: #222;
+    text-decoration: none;
+    border-radius: 7px;
+    font-weight: bold;
+}
+
+.overons-knop:hover {
+    background: #dfb200;
+}
+
+/* MOBIELE WEERGAVE */
+
+@media (max-width: 768px) {
+
+    .overons-hero {
+        padding: 50px 20px;
+    }
+
+    .overons-inhoud {
+        padding: 40px 15px;
+    }
+
+    .overons-verhaal {
+        padding: 25px 20px;
+    }
+
+    .overons-verhaal h2 {
+        font-size: 25px;
+    }
+
+    .overons-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .overons-waarden {
+        padding: 50px 15px;
+    }
+
+    .overons-waarden h2 {
+        font-size: 26px;
+    }
+
+    .overons-cta h2 {
+        font-size: 25px;
+    }
+}
