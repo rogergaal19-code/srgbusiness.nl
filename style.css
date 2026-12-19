@@ -1016,3 +1016,37 @@ footer {
         right: 2px;
     }
 }
+
+/* ===================================
+   SRG BUSINESS - UITKLAPBARE GALERIJEN
+=================================== */
+
+/* Galerijen standaard verbergen */
+.projectenpagina .project-galerij {
+    display: none;
+}
+
+/* Galerij zichtbaar wanneer geopend */
+.projectenpagina .project-galerij.galerij-open {
+    display: block;
+}
+
+/* Sluitknop galerij */
+.projectenpagina .galerij-sluiten {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 14px 25px;
+    background: #292d32;
+    color: white;
+    border: 2px solid #f5c400;
+    border-radius: 7px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.projectenpagina .galerij-sluiten:hover {
+    background: #f5c400;
+    color: #222;
+}
