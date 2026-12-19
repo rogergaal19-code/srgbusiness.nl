@@ -680,5 +680,31 @@ function sluitGalerij(galerijId) {
 }
 </script>
 
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    // Kijk of de bezoeker via een projectlink binnenkomt
+    const projectId = window.location.hash.substring(1);
+
+    // Alleen bekende projectgalerijen toestaan
+    const toegestaneGalerijen = [
+        "plafond-galerij",
+        "wehl-galerij",
+        "bijkeuken-galerij",
+        "zolder-galerij"
+    ];
+
+    if (toegestaneGalerijen.includes(projectId)) {
+
+        // Wacht kort totdat de pagina is opgebouwd
+        setTimeout(function () {
+            openGalerij(projectId);
+        }, 150);
+
+    }
+
+});
+</script>
+
 </body>
 </html>
