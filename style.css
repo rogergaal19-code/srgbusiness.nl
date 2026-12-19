@@ -955,3 +955,64 @@ footer {
         max-width: 85%;
     }
 }
+
+/* ===================================
+   LIGHTBOX PIJLTJES - STRAKKE STIJL
+=================================== */
+
+.foto-lightbox .lightbox-vorige,
+.foto-lightbox .lightbox-volgende {
+    appearance: none;
+    -webkit-appearance: none;
+
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    outline: none;
+
+    color: white !important;
+    font-size: 65px;
+    font-weight: 300;
+    line-height: 1;
+
+    cursor: pointer;
+    z-index: 100001;
+
+    padding: 15px;
+}
+
+.foto-lightbox .lightbox-vorige {
+    left: 15px;
+}
+
+.foto-lightbox .lightbox-volgende {
+    right: 15px;
+}
+
+.foto-lightbox .lightbox-vorige:hover,
+.foto-lightbox .lightbox-volgende:hover {
+    color: #f5c400 !important;
+}
+
+/* MOBIEL */
+
+@media (max-width: 600px) {
+
+    .foto-lightbox .lightbox-vorige,
+    .foto-lightbox .lightbox-volgende {
+        font-size: 45px;
+        padding: 8px;
+    }
+
+    .foto-lightbox .lightbox-vorige {
+        left: 2px;
+    }
+
+    .foto-lightbox .lightbox-volgende {
+        right: 2px;
+    }
+}
