@@ -565,3 +565,196 @@ footer {
         font-size: 22px;
     }
 }
+
+/* ===================================
+   SRG BUSINESS - PROJECTENPAGINA
+=================================== */
+
+.projectenpagina {
+    background: #f4f5f6;
+}
+
+/* BANNER */
+
+.projectenpagina .projecten-hero {
+    background: #292d32;
+    color: white;
+    padding: 75px 20px;
+    text-align: center;
+}
+
+.projectenpagina .projecten-container {
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+.projectenpagina .projecten-label {
+    color: #f5c400;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.projectenpagina .projecten-hero h1 {
+    color: white;
+    font-size: clamp(30px, 5vw, 46px);
+    margin: 18px 0;
+}
+
+.projectenpagina .projecten-hero p {
+    color: #e4e4e4;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+/* PROJECTEN */
+
+.projectenpagina .projecten-inhoud {
+    padding: 70px 20px 90px;
+}
+
+.projectenpagina .projecten-intro {
+    text-align: center;
+    max-width: 750px;
+    margin: 0 auto 45px;
+}
+
+.projectenpagina .projecten-intro h2 {
+    color: #292d32;
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.projectenpagina .projecten-intro p {
+    color: #666;
+    line-height: 1.7;
+}
+
+.projectenpagina .projecten-grid {
+    max-width: 1150px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+/* PROJECTKAARTEN */
+
+.projectenpagina .project-kaart {
+    min-width: 0;
+    background: white;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.07);
+    border-bottom: 4px solid #f5c400;
+    transition: transform 0.3s ease;
+}
+
+.projectenpagina .project-kaart:hover {
+    transform: translateY(-5px);
+}
+
+.projectenpagina .project-afbeelding {
+    height: 230px;
+    background: #343a40;
+    color: #f5c400;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-weight: bold;
+}
+
+.projectenpagina .project-info {
+    padding: 25px;
+}
+
+.projectenpagina .project-categorie {
+    color: #b18d00;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.projectenpagina .project-info h3 {
+    color: #292d32;
+    margin: 12px 0;
+    font-size: 21px;
+}
+
+.projectenpagina .project-info p {
+    color: #666;
+    line-height: 1.7;
+    font-size: 15px;
+}
+
+/* OFFERTESECTIE */
+
+.projectenpagina .projecten-cta {
+    background: #292d32;
+    text-align: center;
+    padding: 70px 20px;
+}
+
+.projectenpagina .projecten-cta h2 {
+    color: white;
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.projectenpagina .projecten-cta p {
+    color: #ddd;
+    max-width: 650px;
+    margin: 0 auto 30px;
+    line-height: 1.7;
+}
+
+.projectenpagina .projecten-knop {
+    display: inline-block;
+    padding: 16px 30px;
+    background: #f5c400;
+    color: #222;
+    text-decoration: none;
+    border-radius: 7px;
+    font-weight: bold;
+    transition: background 0.2s;
+}
+
+.projectenpagina .projecten-knop:hover {
+    background: #dfb200;
+}
+
+/* MOBIELE WEERGAVE */
+
+@media (max-width: 900px) {
+    .projectenpagina .projecten-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+
+    .projectenpagina .projecten-hero {
+        padding: 50px 20px;
+    }
+
+    .projectenpagina .projecten-hero p {
+        font-size: 15px;
+    }
+
+    .projectenpagina .projecten-inhoud {
+        padding: 45px 15px 60px;
+    }
+
+    .projectenpagina .projecten-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .projectenpagina .projecten-intro h2 {
+        font-size: 25px;
+    }
+
+    .projectenpagina .projecten-cta h2 {
+        font-size: 25px;
+    }
+}
