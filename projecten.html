@@ -240,5 +240,53 @@
 
 </div>
 
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const lightbox = document.getElementById("foto-lightbox");
+    const afbeelding = document.getElementById("lightbox-afbeelding");
+    const sluiten = document.querySelector(".lightbox-sluiten");
+
+    const fotos = document.querySelectorAll(".galerij-grid a");
+
+    fotos.forEach(function (foto) {
+
+        foto.addEventListener("click", function (event) {
+            event.preventDefault();
+
+            afbeelding.src = this.href;
+
+            lightbox.classList.add("actief");
+            lightbox.setAttribute("aria-hidden", "false");
+
+            document.body.style.overflow = "hidden";
+        });
+
+    });
+
+    function sluitLightbox() {
+        lightbox.classList.remove("actief");
+        lightbox.setAttribute("aria-hidden", "true");
+
+        document.body.style.overflow = "";
+    }
+
+    sluiten.addEventListener("click", sluitLightbox);
+
+    lightbox.addEventListener("click", function (event) {
+        if (event.target === lightbox) {
+            sluitLightbox();
+        }
+    });
+
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+            sluitLightbox();
+        }
+    });
+
+});
+</script>
+
 </body>
 </html>
