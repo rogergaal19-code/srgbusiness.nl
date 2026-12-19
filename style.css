@@ -782,6 +782,7 @@ footer {
     max-width: 1150px;
     margin: 80px auto 0;
     padding: 40px;
+    box-sizing: border-box;
     background: white;
     border-radius: 14px;
     border-top: 5px solid #f5c400;
