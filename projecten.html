@@ -95,27 +95,46 @@
 
 </article>
 
-            <!-- PROJECT 2 -->
-            <article class="project-kaart">
+            <!-- PROJECT 2: DAKISOLATIE WEHL -->
+<article class="project-kaart">
 
-                <div class="project-afbeelding">
-                    <span>Projectfoto volgt</span>
-                </div>
+    <div class="project-afbeelding">
+        <img
+            src="images/projecten/wehl/wehl-06.jpg"
+            alt="Dakisolatie plat dak met PIR-platen"
+            class="project-foto">
+    </div>
 
-                <div class="project-info">
-                    <span class="project-categorie">
-                        TIMMERWERK
-                    </span>
+    <div class="project-info">
 
-                    <h3>Timmerwerk en maatwerk</h3>
+        <span class="project-categorie">
+            DAKWERK & ISOLATIE
+        </span>
 
-                    <p>
-                        Vakkundig timmerwerk met aandacht
-                        voor details en een nette afwerking.
-                    </p>
-                </div>
+        <h3>Dakisolatie van circa 100 m²</h3>
 
-            </article>
+        <p>
+            Isolatie van een plat dak en twee dakkapellen
+            met PIR-isolatieplaten van 140 mm dik.
+        </p>
+
+        <p>
+            De bestaande balkconstructie bij het overstek
+            is zorgvuldig opgevuld met op maat gemaakte
+            PIR-stroken van 40 mm. Vervolgens is het
+            geheel voorzien van een onderlaag.
+        </p>
+
+        <button
+            type="button"
+            class="projecten-knop"
+            onclick="document.getElementById('wehl-galerij').scrollIntoView({behavior:'smooth'})">
+            Bekijk projectfoto's
+        </button>
+
+    </div>
+
+</article>
 
             <!-- PROJECT 3 -->
             <article class="project-kaart">
@@ -201,6 +220,55 @@
     </div>
 
 </div>
+<!-- FOTOGALERIJ DAKISOLATIE WEHL -->
+<div id="wehl-galerij" class="project-galerij">
+
+    <h2>Dakisolatie van circa 100 m²</h2>
+
+    <p>
+        Bekijk de verschillende fases van het isoleren
+        van het platte dak en de twee dakkapellen.
+        Hierbij zijn PIR-isolatieplaten van 140 mm
+        toegepast en is de balkconstructie bij het
+        overstek zorgvuldig opgevuld met PIR-stroken
+        van 40 mm.
+    </p>
+
+    <div class="galerij-grid">
+
+        <a href="images/projecten/wehl/wehl-01.jpg">
+            <img src="images/projecten/wehl/wehl-01.jpg"
+                 alt="Voorbereiding dakisolatie">
+        </a>
+
+        <a href="images/projecten/wehl/wehl-02.jpg">
+            <img src="images/projecten/wehl/wehl-02.jpg"
+                 alt="Aanbrengen PIR-isolatie">
+        </a>
+
+        <a href="images/projecten/wehl/wehl-03.jpg">
+            <img src="images/projecten/wehl/wehl-03.jpg"
+                 alt="Isolatie plat dak">
+        </a>
+
+        <a href="images/projecten/wehl/wehl-04.jpg">
+            <img src="images/projecten/wehl/wehl-04.jpg"
+                 alt="Dakisolatie in uitvoering">
+        </a>
+
+        <a href="images/projecten/wehl/wehl-05.jpg">
+            <img src="images/projecten/wehl/wehl-05.jpg"
+                 alt="Isolatie rondom dakoverstek">
+        </a>
+
+        <a href="images/projecten/wehl/wehl-06.jpg">
+            <img src="images/projecten/wehl/wehl-06.jpg"
+                 alt="Dak voorzien van onderlaag">
+        </a>
+
+    </div>
+
+</div>
 
     </section>
 
@@ -263,47 +331,64 @@ document.addEventListener("DOMContentLoaded", function () {
     const vorige = document.querySelector(".lightbox-vorige");
     const volgende = document.querySelector(".lightbox-volgende");
 
-    const fotos = Array.from(
-        document.querySelectorAll(".galerij-grid a")
-    );
-
+    let actieveFotos = [];
     let huidigeFoto = 0;
 
-    function toonFoto(index) {
-        huidigeFoto = (index + fotos.length) % fotos.length;
-        afbeelding.src = fotos[huidigeFoto].href;
-    }
+    // Alle galerijen afzonderlijk instellen
+    document.querySelectorAll(".galerij-grid").forEach(function (galerij) {
 
-    fotos.forEach(function (foto, index) {
+        const fotos = Array.from(galerij.querySelectorAll("a"));
 
-        foto.addEventListener("click", function (event) {
-            event.preventDefault();
+        fotos.forEach(function (foto, index) {
 
-            toonFoto(index);
+            foto.addEventListener("click", function (event) {
+                event.preventDefault();
 
-            lightbox.classList.add("actief");
-            lightbox.setAttribute("aria-hidden", "false");
+                // Alleen de foto's uit deze galerij gebruiken
+                actieveFotos = fotos;
+                huidigeFoto = index;
 
-            document.body.style.overflow = "hidden";
+                toonFoto();
+
+                lightbox.classList.add("actief");
+                lightbox.setAttribute("aria-hidden", "false");
+
+                document.body.style.overflow = "hidden";
+            });
+
         });
 
     });
 
+    function toonFoto() {
+        if (actieveFotos.length === 0) return;
+
+        afbeelding.src = actieveFotos[huidigeFoto].href;
+    }
+
+    function volgendeFoto() {
+        huidigeFoto = (huidigeFoto + 1) % actieveFotos.length;
+        toonFoto();
+    }
+
+    function vorigeFoto() {
+        huidigeFoto =
+            (huidigeFoto - 1 + actieveFotos.length) % actieveFotos.length;
+
+        toonFoto();
+    }
+
     function sluitLightbox() {
         lightbox.classList.remove("actief");
         lightbox.setAttribute("aria-hidden", "true");
+
         document.body.style.overflow = "";
     }
 
     sluiten.addEventListener("click", sluitLightbox);
 
-    vorige.addEventListener("click", function () {
-        toonFoto(huidigeFoto - 1);
-    });
-
-    volgende.addEventListener("click", function () {
-        toonFoto(huidigeFoto + 1);
-    });
+    vorige.addEventListener("click", vorigeFoto);
+    volgende.addEventListener("click", volgendeFoto);
 
     lightbox.addEventListener("click", function (event) {
         if (event.target === lightbox) {
@@ -313,20 +398,18 @@ document.addEventListener("DOMContentLoaded", function () {
 
     document.addEventListener("keydown", function (event) {
 
-        if (!lightbox.classList.contains("actief")) {
-            return;
-        }
+        if (!lightbox.classList.contains("actief")) return;
 
         if (event.key === "Escape") {
             sluitLightbox();
         }
 
         if (event.key === "ArrowLeft") {
-            toonFoto(huidigeFoto - 1);
+            vorigeFoto();
         }
 
         if (event.key === "ArrowRight") {
-            toonFoto(huidigeFoto + 1);
+            volgendeFoto();
         }
 
     });
