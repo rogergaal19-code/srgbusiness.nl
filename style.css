@@ -900,3 +900,58 @@ footer {
 .lightbox-sluiten:hover {
     color: #f5c400;
 }
+
+/* ===================================
+   SRG BUSINESS - LIGHTBOX PIJLTJES
+=================================== */
+
+.lightbox-vorige,
+.lightbox-volgende {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 45px;
+    cursor: pointer;
+    z-index: 100000;
+    padding: 15px;
+    transition: color 0.2s;
+}
+
+.lightbox-vorige {
+    left: 20px;
+}
+
+.lightbox-volgende {
+    right: 20px;
+}
+
+.lightbox-vorige:hover,
+.lightbox-volgende:hover {
+    color: #f5c400;
+}
+
+/* MOBIELE WEERGAVE */
+
+@media (max-width: 600px) {
+
+    .lightbox-vorige,
+    .lightbox-volgende {
+        font-size: 32px;
+        padding: 10px;
+    }
+
+    .lightbox-vorige {
+        left: 5px;
+    }
+
+    .lightbox-volgende {
+        right: 5px;
+    }
+
+    .foto-lightbox img {
+        max-width: 85%;
+    }
+}
