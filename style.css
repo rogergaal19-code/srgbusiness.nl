@@ -857,3 +857,46 @@ footer {
     }
 
 }
+
+/* ===================================
+   SRG BUSINESS - LIGHTBOX
+=================================== */
+
+.foto-lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    z-index: 99999;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    box-sizing: border-box;
+}
+
+.foto-lightbox.actief {
+    display: flex;
+}
+
+.foto-lightbox img {
+    max-width: 95%;
+    max-height: 90vh;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.lightbox-sluiten {
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 45px;
+    cursor: pointer;
+    z-index: 100000;
+}
+
+.lightbox-sluiten:hover {
+    color: #f5c400;
+}
